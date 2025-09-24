@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MGS Tecnologia - Área de Trabalho</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="workspace-page">
+  <header class="app-header">
+    <div class="header-content">
+      <button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Toggle Sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <h1>MGS Gestão Tecnológica</h1>
+      <button id="logoutBtn" class="btn-logout" type="button" aria-label="Logout">
+        <i class="fa-solid fa-sign-out-alt"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="workspace">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-small">
+          <div class="logo-modern">
+            <div class="logo-icon">M</div>
+            <div class="logo-text-modern">MGS Gestão Tecnológica</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active" data-section="dashboard">
+          <i class="fa-solid fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </li>
+        <li class="nav-item" data-section="reports">
+          <i class="fa-solid fa-file-alt"></i>
+          <span>Relatórios</span>
+        </li>
+        <li class="nav-item" data-section="photos">
+          <i class="fa-solid fa-camera"></i>
+          <span>Fotos</span>
+        </li>
+        <li class="nav-item admin-only" data-section="settings">
+          <i class="fa-solid fa-cog"></i>
+          <span>Configurações</span>
+        </li>
+        <li class="nav-item" data-section="ai">
+          <i class="fa-solid fa-brain"></i>
+          <span>IA Análises</span>
+        </li>
+      </ul>
+
+      <div class="user-status">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name">Admin</div>
+          <div class="user-role">Administrador</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="main-content">
+      <!-- Seção Dashboard -->
+      <div id="dashboard-section" class="section active">
+        <div class="report-title">
+          <h1>DASHBOARD</h1>
+          <p>Bem-vindo ao sistema MGS Tecnologia</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-folder"></i>
+            </div>
+            <div class="stat-content">
+              <h3>Pastas</h3>
+              <p>Total de pastas criadas</p>
+              <div id="folders-count">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="stat-content">
+              <h3>Relatórios</h3>
+              <p>Relatórios concluídos</p>
+              <div id="reports-count">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-camera"></i>
+            </div>
+            <div class="stat-content">
+              <h3>Fotos</h3>
+              <p>Total de fotos capturadas</p>
+              <div id="photos-count">0</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-brain"></i>
+            </div>
+            <div class="stat-content">
+              <h3>IA Análises</h3>
+              <p>Análises realizadas</p>
+              <div id="ai-count">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prévia do Relatório PDF -->
+        <div class="pdf-preview-section">
+          <h3>Prévia do Relatório (igual ao PDF gerado)</h3>
+          <div id="pdf-template-preview" class="pdf-template-preview">
+              <div class="pdf-header">
+                <div class="pdf-logo">
+                  <div class="logo-badge-3d">MGS</div>
+                  <div class="logo-text">MGS GESTÃO EM TECNOLOGIA</div>
+                </div>
+                <div class="pdf-title">RELATÓRIO FOTOGRÁFICO</div>
+              </div>
+
+              <div class="pdf-content">
+                <div class="pdf-fields">
+                  <div class="field-row">
+                    <div class="field-item"><label>N° OS</label><div id="preview-os-number">-</div></div>
+                    <div class="field-item"><label>Cliente</label><div id="preview-client-name">-</div></div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field-item"><label>Endereço</label><div id="preview-project-address">-</div></div>
+                    <div class="field-item"><label>Responsável Técnico</label><div id="preview-technical-manager">-</div></div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field-item"><label>Data do Serviço</label><div id="preview-service-date">-</div></div>
+                    <div class="field-item"><label>N° Relatório</label><div id="preview-report-number">-</div></div>
+                  </div>
+                </div>
+
+                <section class="photo-grid-section" id="preview-photo-grid" aria-label="Fotos do relatório">
+                  <!-- Espaços para até 8 fotos; serão preenchidos dinamicamente -->
+                </section>
+
+                <div class="signature-area">
+                  <div class="sig-person"><span class="sig-line"></span><div class="sig-name">Assinatura do Responsável</div></div>
+                </div>
+
+                <div class="auto-footer">Documento gerado automaticamente pelo sistema MGS Tecnologia — <span id="current-date">-</span></div>
+              </div>
+
+              <footer class="pdf-footer">Relatório gerado em <span id="preview-date">-</span> | MGS GESTÃO EM TECNOLOGIA</footer>
+            </div>
+
+          <div class="pdf-actions">
+            <button id="save-report-btn" class="btn" type="button">Salvar Relatório</button>
+            <button id="generate-pdf-btn" class="btn btn-primary" type="button">Gerar PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção Reports -->
+      <div id="reports-section" class="section">
+        <!-- Abas de navegação -->
+        <div class="tab-container">
+          <div class="tab active" data-tab="current-report">Novo Relatório</div>
+          <div class="tab" data-tab="folders">Pastas</div>
+          <div class="tab" data-tab="completed">Concluídos</div>
+        </div>
+
+        <!-- Aba: Novo Relatório -->
+        <div class="tab-content active" id="current-report">
+        <div class="report-header">
+          <div class="header-title">
+            <h2>RELATÓRIO TÉCNICO</h2>
+            <h3>MGS GESTÃO EM TECNOLOGIA</h3>
+          </div>
+          <div class="header-info">
+            <div class="input-group">
+              <input type="text" id="os-number" placeholder=" ">
+              <label for="os-number">N° Ordem de Serviço</label>
+            </div>
+            <div class="input-group">
+              <input type="text" id="client-name" placeholder=" ">
+              <label for="client-name">Cliente</label>
+            </div>
+            <div class="input-group">
+              <input type="text" id="project-name" placeholder=" ">
+              <label for="project-name">Projeto</label>
+            </div>
+            <div class="input-group">
+              <input type="text" id="project-address" placeholder=" ">
+              <label for="project-address">Local/Endereço</label>
+            </div>
+            <div class="input-group">
+              <input type="text" id="technical-manager" placeholder=" ">
+              <label for="technical-manager">Responsável Técnico</label>
+            </div>
+            <div class="input-group">
+              <input type="date" id="service-date">
+              <label for="service-date">Data do Serviço</label>
+            </div>
+            <div class="input-group">
+              <input type="text" id="report-number" placeholder=" ">
+              <label for="report-number">N° Relatório</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="report-title">
+          <h1>NOVO RELATÓRIO</h1>
+          <p>Adicione fotos e informações sobre o projeto</p>
+        </div>
+
+        <!-- Área de upload -->
+        <div class="upload-section" id="upload-area">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <h3>Adicione fotos ao relatório</h3>
+          <p>Arraste e solte imagens ou clique para selecionar</p>
+          <input type="file" id="photo-upload" accept="image/*" multiple aria-label="Adicione fotos ao relatório">
+        </div>
+
+        <!-- Botão câmera -->
+        <div class="camera-section">
+          <button class="btn btn-primary" id="camera-btn" type="button">
+            <i class="fas fa-camera"></i> Tirar Foto com Câmera
+          </button>
+        </div>
+
+        <!-- Modal câmera -->
+        <div id="camera-modal" class="modal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>Captura de Foto</h3>
+              <button class="close-modal" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+              <video id="camera-video"></video>
+              <canvas id="camera-canvas"></canvas>
+              <div class="camera-controls">
+                <button class="btn btn-success" id="capture-btn" type="button">
+                  <i class="fas fa-camera"></i> Capturar
+                </button>
+                <button class="btn btn-primary" id="retake-btn" type="button">
+                  <i class="fas fa-redo"></i> Tirar Novamente
+                </button>
+                <button class="btn btn-success" id="save-photo-btn" type="button">
+                  <i class="fas fa-save"></i> Salvar Foto
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid de fotos -->
+        <div class="photo-grid" id="photo-container"></div>
+
+        <!-- Botões de ação -->
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="add-more-btn" type="button">
+            <i class="fas fa-plus"></i> Adicionar Mais
+          </button>
+          <button class="btn btn-success" id="complete-btn" type="button">
+            <i class="fas fa-check"></i> Concluir Relatório
+          </button>
+          <button class="btn btn-primary" id="print-btn" type="button">
+            <i class="fas fa-file-pdf"></i> Gerar PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Aba: Pastas -->
+      <div class="tab-content" id="folders">
+        <div class="report-title">
+          <h1>PASTAS DE RELATÓRIOS</h1>
+          <p>Organize seus relatórios por projeto ou cliente</p>
+        </div>
+
+        <button class="btn btn-primary" id="new-folder-btn" type="button">
+          <i class="fas fa-folder-plus"></i> Nova Pasta
+        </button>
+
+        <div class="folders-container" id="folders-container"></div>
+      </div>
+
+      <!-- Aba: Relatórios Concluídos -->
+      <div class="tab-content" id="completed">
+        <div class="report-title">
+          <h1>RELATÓRIOS CONCLUÍDOS</h1>
+          <p>Visualize e gerencie relatórios finalizados</p>
+        </div>
+
+        <!-- Barra de busca -->
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Buscar relatórios...">
+          <select id="filter-folder" aria-label="Filtrar por pasta">
+            <option value="">Todas as pastas</option>
+          </select>
+        </div>
+
+        <div class="reports-list" id="completed-reports"></div>
+      </div>
+      </div>
+
+      <!-- Seção Photos -->
+      <div id="photos-section" class="section">
+        <div class="report-title">
+          <h1>GALERIA DE FOTOS</h1>
+          <p>Visualize todas as fotos capturadas</p>
+        </div>
+
+        <div class="camera-section">
+          <button class="btn btn-primary" id="camera-btn-gallery" type="button">
+            <i class="fas fa-camera"></i> Tirar Nova Foto
+          </button>
+        </div>
+
+        <div class="photo-grid" id="all-photos-container">
+          <!-- Todas as fotos serão exibidas aqui -->
+        </div>
+      </div>
+
+      <!-- Seção Settings -->
+      <div id="settings-section" class="section">
+        <div class="report-title">
+          <h1>CONFIGURAÇÕES</h1>
+          <p>Personalize o sistema MGS Tecnologia</p>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-card">
+            <h3><i class="fas fa-user"></i> Perfil</h3>
+            <p>Gerenciar informações do usuário</p>
+            <button class="btn btn-primary" type="button">Editar Perfil</button>
+          </div>
+
+          <div class="setting-card">
+            <h3><i class="fas fa-bell"></i> Notificações</h3>
+            <p>Configurar alertas e notificações</p>
+            <button class="btn btn-primary" type="button">Configurar</button>
+          </div>
+
+          <div class="setting-card">
+            <h3><i class="fas fa-cloud"></i> Sincronização</h3>
+            <p>Status: <span id="connection-status">Online</span></p>
+            <button class="btn btn-primary" type="button">Sincronizar</button>
+          </div>
+
+          <div class="setting-card">
+            <h3><i class="fas fa-database"></i> Dados</h3>
+            <p>Exportar ou importar dados</p>
+            <button class="btn btn-primary" type="button">Exportar</button>
+          </div>
+
+          <div class="setting-card admin-only">
+            <h3><i class="fas fa-users"></i> Gerenciar Usuários</h3>
+            <p>Cadastrar e gerenciar técnicos</p>
+            <button class="btn btn-primary" id="manage-users-btn" type="button">Gerenciar</button>
+          </div>
+
+          <div class="setting-card admin-only">
+            <h3><i class="fas fa-cogs"></i> Configurações do Sistema</h3>
+            <p>Configurar permissões e limitações</p>
+            <button class="btn btn-primary" id="system-settings-btn" type="button">Configurar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção AI -->
+      <div id="ai-section" class="section">
+        <div class="report-title">
+          <h1>ANÁLISE COM IA</h1>
+          <p>Chat inteligente para geração de laudos técnicos</p>
+        </div>
+
+        <div class="ai-chat-container">
+          <div class="chat-messages" id="chat-messages">
+            <div class="message ai-message">
+              <div class="message-avatar">🤖</div>
+              <div class="message-content">
+                <p>Olá! Sou o assistente de IA especializado em laudos técnicos. Como posso ajudar você hoje? Posso gerar laudos baseados nas informações do projeto atual ou responder perguntas técnicas.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Digite sua pergunta ou solicite um laudo técnico...">
+            <button id="send-btn" class="btn btn-primary" type="button" aria-label="Enviar mensagem"><i class="fas fa-paper-plane"></i></button>
+          </div>
+
+          <div class="quick-prompts">
+            <button class="quick-prompt-btn" type="button" data-prompt="Gerar laudo técnico completo">Gerar Laudo Completo</button>
+            <button class="quick-prompt-btn" type="button" data-prompt="Analisar fotos do projeto">Analisar Fotos</button>
+            <button class="quick-prompt-btn" type="button" data-prompt="Verificar conformidade técnica">Verificar Conformidade</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bibliotecas para gerar PDF no cliente -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
